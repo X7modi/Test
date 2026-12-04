@@ -58,7 +58,7 @@ h1 em{{font-style:normal;color:{em}}}
 .ft .h{{direction:ltr;font-weight:700}}
 .dot{{display:inline-block;width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FF4F2B;margin-inline-end:12px}}
 </style><body><div class=bg></div><div class=w>
-<div class=top><img src={logo}><div class=tr><span class=tag>{p['tag']}</span><span class=no>{ar(p['n'])}</span></div></div>
+<div class=top><img src={logo}></div>
 <h1>{p['h']}</h1>{sub}{extra}{chip}
 <div class=ft><span><i class=dot></i>{foot}</span><span class=h>@hibr.studio</span></div>
 </div></body></html>'''
