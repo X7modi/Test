@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حبر – خطة النمو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a studio's 90-day launch plan, read and used weekly
+   IDEA a printer's job ticket: ink on paper, stamped in vermilion
+   PICTURE the 90-day roadmap as three ink bands with milestones and targets
+   COLOUR paper ground, ink text, vermilion stamp, ultramarine support (Hibr brand)
+   TYPE Readex Pro display + IBM Plex Sans Arabic text
+   LAYOUT title and goal on top, roadmap full width; sections in two columns, stacking under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#12131A);--ink:light-dark(#12131A,#F6F4EF);--soft:light-dark(#55545C,#BDBAB2);--card:light-dark(#FFFFFF,#1C1E2A);--line:light-dark(#DEDAD2,#2E3040);--verm:#FF4F2B;--vt:light-dark(#C4320F,#FF6A4A);--blue:light-dark(#3346FF,#7C88FF);--inkband:#12131A;--paper:#F6F4EF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Readex Pro',Tahoma,sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.top{background:var(--inkband);color:var(--paper);padding-block:clamp(32px,5vw,64px) 0}
+.top .lead{font-size:18px;color:#D9D6CE;max-width:760px;margin-top:14px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.goal{border-top:3px solid var(--verm);padding-top:10px}
+.goal b{display:block;font:700 clamp(28px,4vw,40px)/1.1 'Readex Pro',sans-serif;color:#fff;white-space:nowrap}
+.goal span{font-size:14px;color:#BDBAB2}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:36px}
+.ph{padding:22px 20px 26px;color:var(--ink);background:var(--paper)}
+.ph:nth-child(1){background:var(--verm);color:#12131A}
+.ph:nth-child(2){background:#3346FF;color:#fff}
+.ph:nth-child(3){background:var(--paper);color:#12131A}
+.ph small{font:600 14px 'Readex Pro',sans-serif;opacity:.85}
+.ph h3{font-size:22px;margin:4px 0 10px}
+.ph ul{margin:0;padding-inline-start:18px;font-size:15px;line-height:1.7}
+.note{font-size:14px;color:var(--soft)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-block:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--verm);outline:none}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:5}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:0;padding-inline-start:18px}
+.k{font:700 30px/1.1 'Readex Pro',sans-serif;color:var(--vt);white-space:nowrap}
+section+section{border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px 'Readex Pro',sans-serif;color:var(--soft);border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap;font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;border:1px solid var(--line)}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:420px}
+.g{aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:13px;line-height:1.4}
+.g b{font:700 18px 'Readex Pro',sans-serif}
+.pr{background:#3346FF;color:#fff}.so{background:var(--verm);color:#12131A}.pt{background:#12131A;color:#F6F4EF;outline:1px solid var(--line)}.pa{background:#F6F4EF;color:#12131A;outline:1px solid #DEDAD2}
+.script{background:var(--card);border:1px solid var(--line);border-inline-start:0;border-radius:12px;padding:16px 18px;white-space:pre-wrap;font-size:15.5px;margin:0 0 10px}
+.copy{font:600 14px 'Readex Pro',sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.bar{height:12px;background:var(--verm);border-radius:6px}
+.mix{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px 12px;align-items:center;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.who .card:first-child{border-top:4px solid var(--verm)}.who .card:last-child{border-top:4px solid var(--blue)}
+.src li{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.two,.three,.who{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<h1>حبر: خطة أول ٩٠ يوم</h1>
+<p class="lead">الهدف: نطلع من حساب جديد لاستوديو عنده زبائن بيدفعوا شهريًا. الطريق: محتوى بيعلّم وبيورجي الشغل، تواصل مباشر مع المحلات والطلاب، وشراكة مع المطابع، وبعدها إعلان ممول صغير على أنجح ريلز.</p>
+<div class="goals">
+<div class="goal"><b>١٠ زبائن</b><span>دفعوا خلال ٩٠ يوم</span></div>
+<div class="goal"><b>٢–٣ اشتراكات</b><span>إدارة سوشيال شهرية</span></div>
+<div class="goal"><b>١٬٠٠٠ متابع</b><span>من منطقتك، مش أرقام فاضية</span></div>
+<div class="goal"><b>٤ بوستات</b><span>بالأسبوع، وستوري يومي</span></div>
+</div>
+<p class="note" style="color:#BDBAB2;margin-top:14px">هدول أهداف بنقيس عليها، مش توقعات مضمونة. بنعدّلهم بعد أول شهر حسب الأرقام الحقيقية.</p>
+<div class="road" role="list" aria-label="مراحل الخطة">
+<div class="ph" role="listitem"><small>الأيام ١–٣٠</small><h3>الإطلاق</h3><ul><li>تجهيز الحساب والبورتفوليو</li><li>أول ٩ بوستات</li><li>٢٠ رسالة لمحلات بالأسبوع</li><li>شراكة مع مطبعتين</li></ul></div>
+<div class="ph" role="listitem"><small>الأيام ٣١–٦٠</small><h3>النمو</h3><ul><li>ريلز "قبل وبعد" أسبوعي</li><li>أول إعلان ممول صغير</li><li>برنامج "جيب صاحبك"</li><li>عروض موسم التخرج</li></ul></div>
+<div class="ph" role="listitem"><small>الأيام ٦١–٩٠</small><h3>التثبيت</h3><ul><li>تحويل الزبائن لاشتراك شهري</li><li>آراء الزبائن بالهايلايتس</li><li>رفع الأسعار ١٠–٢٠٪</li><li>نركّز على القسم الأربح</li></ul></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll wrap" aria-label="أقسام الخطة">
+<a href="#who">مين بيعمل شو</a><a href="#market">البحث</a><a href="#audience">الجمهور</a><a href="#prices">الأسعار</a><a href="#content">المحتوى</a><a href="#grid">أول ٩ بوستات</a><a href="#calendar">أول ٣٠ يوم</a><a href="#reels">أفكار ريلز</a><a href="#clients">جلب الزبائن</a><a href="#ads">الإعلانات</a><a href="#kpi">القياس</a><a href="#sources">المصادر</a>
+</nav>
+
+<main>
+<section class="band" id="who"><div class="wrap">
+<h2>مين بيعمل شو</h2>
+<p>أنا بمسك التخطيط والمحتوى والتحليل بالكامل. بس في أشياء ما بقدر أعملها: ما بقدر أفوت على حساب إنستقرام، ولا أنشر، ولا أبعت رسائل للزبائن، ولا أدفع إعلانات. هاي بتعملها انت بدقايق، من الشي اللي بجهزه.</p>
+<div class="who">
+<div class="card"><h3>عليّ أنا (Claude)</h3><ul><li>خطة المحتوى الأسبوعية والكابشنات والهاشتاقات</li><li>سكربتات الريلز وأفكار التصوير</li><li>تصاميم البوستات والقوالب بهوية حبر</li><li>رسائل التواصل مع المحلات والمطابع والطلاب</li><li>تحليل الأرقام كل أسبوع وتعديل الخطة</li><li>الرد على أسئلة الزبائن الصعبة وتسعير الطلبات</li></ul></div>
+<div class="card"><h3>عليك انت</h3><ul><li>النشر بالمواعيد (١٠ دقايق باليوم)</li><li>إرسال الرسائل اللي بكتبها</li><li>تصوير شاشتك وانت بتصمم (للريلز)</li><li>تنفيذ التصاميم للزبائن</li><li>كل أحد: صوّر شاشة الإحصائيات وابعتلي ياها</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="market"><div class="wrap">
+<h2>البحث: السوق ناطر، بس الأرخص كتير</h2>
+<p>الخطة مبنية على السوق الأردني (الأسعار بالدينار). إذا انت ببلد تاني احكيلي وبعدّل الأرقام.</p>
+<div class="three">
+<div class="card"><div class="k">٥٫٢٨ مليون</div><p>مستخدم إنستقرام بالأردن، حوالي ٤٦٫٥٪ من السكان (تقدير NapoleonCat، أيلول ٢٠٢٦). وبفلسطين حوالي ٢٫٣ مليون.</p></div>
+<div class="card"><div class="k">٨–٤٠ د.أ</div><p>أسعار باكجات المصممين الأفراد على السوق المفتوح، من تصميمين بـ٨ دنانير لهوية بسيطة بـ٤٠. وعلى خمسات بتبلش من ٥ دولار.</p></div>
+<div class="card"><div class="k">٢٠٠–٦٠٠ د.أ</div><p>اشتراك شهري عند وكالات التسويق بعمّان، حسب مدوّنة وكالة محلية (رقم تقريبي، مش مسح رسمي).</p></div>
+</div>
+<h3 style="margin-top:24px">شو بيعني هاد إلنا</h3>
+<p>في فجوة كبيرة بين المصمم الأرخص (٨ دنانير) والوكالة (٢٠٠+). <b>حبر بيقعد بالنص:</b> أغلى من الرخيص لأنه بيسلم ملف جاهز للطباعة وهوية مرتبة ومواعيد واضحة، وأرخص بكتير من الوكالة. ما بننافس على السعر، بننافس على "ما في وجع راس".</p>
+<h3 style="margin-top:20px">كيف بتشتغل خوارزمية إنستقرام هلأ</h3>
+<div class="two">
+<div class="card"><ul><li><b>الإرسال (Sends):</b> قد ايش الناس بتبعت البوست لصحابها، نسبةً لعدد اللي شافوه. هاد أهم إشي للوصول لناس مش متابعينك.</li><li><b>وقت المشاهدة</b> و<b>اللايكات نسبةً للوصول</b>: إشارات معلنة من رئيس إنستقرام.</li><li><b>الريلز</b> هي الطريق الأساسي للوصول لغير المتابعين. ريلز أطول من ٣ دقايق ما بتنعرض بالإكسبلور.</li></ul></div>
+<div class="card"><ul><li><b>الكاروسيل</b> بيجيب تفاعل أعلى، وإنستقرام بيرجع يعرضه للي ما قلّبه.</li><li>الدراسات مختلفة: وحدة لقت الريلز أوسع وصولًا بـ٣٦٪، وتانية لقت الكاروسيل أعلى شوي. <b>القرار: منجرب الاتنين ومنحكم من أرقامنا.</b></li><li>بوستات "اعمل لايك إذا موافق" بتنعاقب. منكتب كابشن بيستاهل الحفظ والإرسال.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="audience"><div class="wrap">
+<h2>الجمهور: أربع ناس منحكي معهم</h2>
+<div class="two">
+<div class="card"><h3>صاحب محل أو مطعم صغير</h3><p>بده منيو وكرت ويافطة، وصفحته نايمة. <b>بيوجعه:</b> المطبعة بترجعله الملف لأنه مش مزبوط. <b>بنقله:</b> "ملفك جاهز للطباعة من أول مرة".</p></div>
+<div class="card"><h3>متجر أونلاين على إنستقرام</h3><p>عطور، إكسسوارات، حلويات بيتية. <b>بيوجعه:</b> بوستاته بتبين رخيصة جنب المنافسين. <b>بنقله:</b> اشتراك شهري ونفَس موحّد للصفحة.</p></div>
+<div class="card"><h3>طالب جامعة أو مدرسة (والأهل)</h3><p>عنده عرض تقديمي أو مشروع تخرج. <b>بيوجعه:</b> الوقت والشكل. <b>بنقله:</b> "انت جيب المحتوى، واحنا بنخليه يجنن"، مع مواعيد تسليم مضمونة.</p></div>
+<div class="card"><h3>عرسان ومناسبات</h3><p>دعوات، بطاقات شكر، ستيكرات. <b>بيوجعه:</b> القوالب المكررة. <b>بنقله:</b> تصميم عربي معاصر خاص فيهم.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="prices"><div class="wrap">
+<h2>الأسعار المقترحة</h2>
+<p>أعلى من الفريلانسر الرخيص بشوي، وبعيدة كتير عن الوكالات. أسعار افتتاحية، ومنرفعها ١٠–٢٠٪ بعد أول ١٠ زبائن.</p>
+<div class="two">
+<div class="scroll" style="display:block;border:0;padding:0;background:none"><table class="stack">
+<thead><tr><th>خدمة مفردة</th><th>السعر</th></tr></thead>
+<tbody>
+<tr><td data-l="خدمة">بوست سوشيال</td><td class="n" data-l="السعر">٧ د.أ</td></tr>
+<tr><td data-l="خدمة">ستوري</td><td class="n" data-l="السعر">٤ د.أ</td></tr>
+<tr><td data-l="خدمة">كرت شخصي (وجهين، جاهز للطباعة)</td><td class="n" data-l="السعر">١٢ د.أ</td></tr>
+<tr><td data-l="خدمة">فلاير أو بوستر</td><td class="n" data-l="السعر">١٢ د.أ</td></tr>
+<tr><td data-l="خدمة">دعوة مناسبة</td><td class="n" data-l="السعر">١٥ د.أ</td></tr>
+<tr><td data-l="خدمة">منيو مطعم</td><td class="n" data-l="السعر">٢٥–٤٠ د.أ</td></tr>
+<tr><td data-l="خدمة">لوجو (٣ أفكار وتعديلين)</td><td class="n" data-l="السعر">٤٠–٦٠ د.أ</td></tr>
+<tr><td data-l="خدمة">بريزنتيشن (لكل ١٠ شرائح)</td><td class="n" data-l="السعر">١٥ د.أ</td></tr>
+</tbody></table></div>
+<div class="scroll" style="display:block;border:0;padding:0;background:none"><table class="stack">
+<thead><tr><th>باكج</th><th>شو فيه</th><th>السعر</th></tr></thead>
+<tbody>
+<tr><td data-l="باكج"><b>طالب</b></td><td data-l="شو فيه">بريزنتيشن لحد ١٥ شريحة وبوستر</td><td class="n" data-l="السعر">٢٥ د.أ</td></tr>
+<tr><td data-l="باكج"><b>افتتاح</b></td><td data-l="شو فيه">لوجو، كرت، منيو أو فلاير، تجهيز صفحة</td><td class="n" data-l="السعر">٩٩ د.أ</td></tr>
+<tr><td data-l="باكج"><b>سوشيال أساسي</b></td><td data-l="شو فيه">٨ بوستات و٨ ستوري شهريًا</td><td class="n" data-l="السعر">٦٥ د.أ/شهر</td></tr>
+<tr><td data-l="باكج"><b>سوشيال برو</b></td><td data-l="شو فيه">١٢ بوست و١٥ ستوري، كابشن، نشر وإدارة</td><td class="n" data-l="السعر">١٣٥ د.أ/شهر</td></tr>
+</tbody></table></div>
+</div>
+<p class="note" style="margin-top:12px">القاعدة: ٥٠٪ مقدم، تعديلين مجانًا، والتعديل الإضافي ٢ د.أ. عرض الافتتاح: خصم ٢٠٪ لأول ١٠ زبائن.</p>
+</div></section>
+
+<section class="band" id="content"><div class="wrap">
+<h2>المحتوى: أربع ركائز، أربع بوستات بالأسبوع</h2>
+<div class="two">
+<div class="card">
+<h3>توزيع المحتوى</h3>
+<div class="mix">
+<span>شغلنا وقبل وبعد</span><div class="bar" style="width:100%"></div><b>٣٥٪</b>
+<span>نصايح بتعلّم</span><div class="bar" style="width:86%;background:var(--blue)"></div><b>٣٠٪</b>
+<span>ورا الكواليس</span><div class="bar" style="width:57%;background:var(--ink)"></div><b>٢٠٪</b>
+<span>عروض وآراء زبائن</span><div class="bar" style="width:43%;background:var(--soft)"></div><b>١٥٪</b>
+</div>
+</div>
+<div class="card">
+<h3>الإيقاع الأسبوعي</h3>
+<table><tbody>
+<tr><td class="n">الأحد</td><td>ريلز: قبل وبعد أو عملية تصميم</td></tr>
+<tr><td class="n">الثلاثاء</td><td>كاروسيل: نصيحة بتنحفظ</td></tr>
+<tr><td class="n">الخميس</td><td>ريلز: ورا الكواليس أو ترند</td></tr>
+<tr><td class="n">السبت</td><td>بوست: شغل جديد أو عرض</td></tr>
+<tr><td class="n">كل يوم</td><td>٣–٥ ستوري: تصويت، سؤال، شغل اليوم</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">وقت النشر: منبلش ٨–١٠ بالليل، وبعد أسبوعين منختار الوقت من إحصائيات حسابك.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="grid"><div class="wrap">
+<h2>أول ٩ بوستات: الحساب بيفتح مليان</h2>
+<div class="two" style="align-items:start">
+<div class="grid9" aria-label="ترتيب الجريد كما بيظهر بالحساب">
+<div class="g pa"><b>٩</b>عرض الافتتاح</div><div class="g pt"><b>٨</b>تخرّجك بـ٥ خطوات</div><div class="g so"><b>٧</b>بوست مطعم بـ٣٠ ثانية</div>
+<div class="g pr"><b>٦</b>شو يعني جاهز للطباعة</div><div class="g pa"><b>٥</b>كيف تطلب</div><div class="g pt"><b>٤</b>بريزنتيشن قبل وبعد</div>
+<div class="g so"><b>٣</b>٣ غلطات بالبوستات</div><div class="g pr"><b>٢</b>كرت قبل وبعد</div><div class="g pa"><b>١</b>مين حبر؟</div>
+</div>
+<ol style="margin:0;padding-inline-start:20px">
+<li><b>مين حبر؟</b> (كاروسيل) شو منعمل، لمين، وكيف منختلف.</li>
+<li><b>كرت شخصي قبل وبعد</b> (ريلز) كرت عادي بيتحول لكرت جاهز للطباعة.</li>
+<li><b>٣ غلطات بتخلي بوستاتك تبين رخيصة</b> (كاروسيل) خطوط كتير، صور مشدودة، ألوان بلا نظام.</li>
+<li><b>بريزنتيشن قبل وبعد</b> (ريلز) شريحة مزدحمة بتصير نظيفة.</li>
+<li><b>كيف تطلب تصميمك</b> (كاروسيل) الخطوات الخمس من الفورم للتسليم.</li>
+<li><b>شو يعني ملف جاهز للطباعة؟</b> (كاروسيل) CMYK والـBleed بكلام بسيط.</li>
+<li><b>بوست لمطعم بـ٣٠ ثانية</b> (ريلز) تسجيل شاشة مسرّع.</li>
+<li><b>بريزنتيشن تخرّجك بـ٥ خطوات</b> (كاروسيل) للطلاب قبل موسم التسليم.</li>
+<li><b>عرض الافتتاح</b> (بوست) خصم ٢٠٪ لأول ١٠ زبائن، ورابط الواتساب.</li>
+</ol>
+</div>
+<p class="note" style="margin-top:12px">بتنشرهم بالترتيب من ١ لـ٩، فالجريد بيطلع بنفس توزيع الألوان: أزرق مطبوعات، برتقالي سوشيال، حبر عروض، ورق للنصايح والعروض.</p>
+</div></section>
+
+<section class="band" id="calendar"><div class="wrap">
+<h2>أول ٣٠ يوم، أسبوع بأسبوع</h2>
+<div class="scroll" style="display:block;border:0;padding:0;background:none"><table class="stack">
+<thead><tr><th>الأسبوع</th><th>على الحساب</th><th>جلب الزبائن</th><th>آخر الأسبوع لازم يكون</th></tr></thead>
+<tbody>
+<tr><td class="n" data-l="الأسبوع">٠ (التجهيز)</td><td data-l="على الحساب">بايو، صورة، هايلايتس، واتساب بزنس، ٩ تصاميم بورتفوليو</td><td data-l="جلب الزبائن">قائمة ٥٠ محل حواليك صفحاتهم ضعيفة</td><td data-l="الهدف">الحساب جاهز وما في بوست منشور</td></tr>
+<tr><td class="n" data-l="الأسبوع">١</td><td data-l="على الحساب">بوستات ١–٤، ستوري يومي</td><td data-l="جلب الزبائن">٢٠ رسالة لمحلات، زيارة مطبعتين</td><td data-l="الهدف">أول ٣ محادثات مع زبائن</td></tr>
+<tr><td class="n" data-l="الأسبوع">٢</td><td data-l="على الحساب">بوستات ٥–٨</td><td data-l="جلب الزبائن">٢٠ رسالة، نشر بمجموعات الطلاب</td><td data-l="الهدف">أول زبون دافع</td></tr>
+<tr><td class="n" data-l="الأسبوع">٣</td><td data-l="على الحساب">بوست ٩ (العرض)، ريلزين</td><td data-l="جلب الزبائن">متابعة كل اللي ما ردوا، عيّنة مجانية لـ٣ محلات</td><td data-l="الهدف">٣ زبائن</td></tr>
+<tr><td class="n" data-l="الأسبوع">٤</td><td data-l="على الحساب">٤ بوستات، أول رأي زبون</td><td data-l="جلب الزبائن">عرض الاشتراك الشهري على كل زبون</td><td data-l="الهدف">مراجعة شهرية وتحديد الإعلان الأول</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="reels"><div class="wrap">
+<h2>١٢ فكرة ريلز، وكل وحدة بجملة البداية</h2>
+<p>أول ٣ ثواني بتقرر كل إشي. كل فكرة هون بتبلش بجملة على الشاشة.</p>
+<div class="three" id="reelList"></div>
+</div></section>
+
+<section class="band" id="clients"><div class="wrap">
+<h2>جلب الزبائن: ما منستنى الخوارزمية</h2>
+<div class="three">
+<div class="card"><h3>رسائل مباشرة للمحلات</h3><p>٢٠ رسالة بالأسبوع لمحلات صفحتها ضعيفة، ومع كل رسالة فكرة صغيرة إلهم. أهم قناة بأول شهر.</p></div>
+<div class="card"><h3>شراكة مع المطابع</h3><p>المطبعة بيجيها زبائن بدون تصميم كل يوم. بتعرض عليهم ١٠٪ عمولة على كل زبون بيبعتوه، وهم بيستلموا ملف نضيف.</p></div>
+<div class="card"><h3>الطلاب والجامعات</h3><p>مجموعات الواتساب والتلغرام للتخصصات، وعرض باكج الطالب قبل مواسم التسليم والتخرج.</p></div>
+<div class="card"><h3>جيب صاحبك</h3><p>كل زبون بيجيب زبون جديد بياخد خصم ١٠٪ على طلبه الجاي. الزبون الراضي أرخص إعلان.</p></div>
+<div class="card"><h3>Google Business</h3><p>صفحة على خرائط جوجل باسم "حبر للتصميم"، عشان اللي بيدوّر على "مصمم قريب مني" يلاقيك.</p></div>
+<div class="card"><h3>الشبكة القريبة</h3><p>ستوري على حسابك الشخصي، ورسالة لـ٣٠ شخص بتعرفهم: "فتحت استوديو، إذا بتعرف حدا بده تصميم".</p></div>
+</div>
+<h3 style="margin-top:24px">رسائل جاهزة</h3>
+<div class="two" id="scripts"></div>
+</div></section>
+
+<section class="band" id="ads"><div class="wrap">
+<h2>الإعلانات الممولة: بعد ما نعرف شو بيشتغل</h2>
+<div class="two">
+<div class="card"><ul><li><b>متى:</b> من اليوم ٣١، مش قبل.</li><li><b>شو منموّل:</b> أنجح ريلز من أول شهر (أعلى إرسال ومشاهدة).</li><li><b>الميزانية:</b> ٣–٥ د.أ باليوم لمدة ٧ أيام. التجربة الأولى بحدود ٢٥–٣٥ د.أ.</li></ul></div>
+<div class="card"><ul><li><b>الاستهداف:</b> مدينتك وحواليها، أعمار ٢٠–٤٥، اهتمامات: مشاريع صغيرة، مطاعم، تسوق أونلاين.</li><li><b>الهدف:</b> رسائل واتساب، مش لايكات.</li><li><b>القرار:</b> إذا جاب زبون واحد على الأقل بنكمّل، وإذا لا بنغيّر الريلز.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="kpi"><div class="wrap">
+<h2>القياس: كل أحد، ٥ أرقام</h2>
+<div class="scroll" style="display:block;border:0;padding:0;background:none"><table class="stack">
+<thead><tr><th>الرقم</th><th>ليش مهم</th><th>هدف الأسبوع ٤</th><th>هدف الأسبوع ١٢</th></tr></thead>
+<tbody>
+<tr><td data-l="الرقم"><b>الإرسال ÷ الوصول</b></td><td data-l="ليش">أقوى إشارة للوصول لناس جدد</td><td class="n" data-l="أسبوع ٤">نقيس الأساس</td><td class="n" data-l="أسبوع ١٢">ضعف الأساس</td></tr>
+<tr><td data-l="الرقم"><b>الحفظ</b></td><td data-l="ليش">بيقول إنه المحتوى مفيد</td><td class="n" data-l="أسبوع ٤">١٠+ لكل كاروسيل</td><td class="n" data-l="أسبوع ١٢">٣٠+</td></tr>
+<tr><td data-l="الرقم"><b>زيارات البروفايل</b></td><td data-l="ليش">الخطوة قبل الرسالة</td><td class="n" data-l="أسبوع ٤">١٠٠ بالأسبوع</td><td class="n" data-l="أسبوع ١٢">٤٠٠</td></tr>
+<tr><td data-l="الرقم"><b>محادثات جديدة</b></td><td data-l="ليش">زبائن محتملين حقيقيين</td><td class="n" data-l="أسبوع ٤">٥ بالأسبوع</td><td class="n" data-l="أسبوع ١٢">١٥</td></tr>
+<tr><td data-l="الرقم"><b>طلبات مدفوعة</b></td><td data-l="ليش">الرقم الوحيد اللي بيدفع الفواتير</td><td class="n" data-l="أسبوع ٤">٣ إجمالي</td><td class="n" data-l="أسبوع ١٢">١٠ إجمالي</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px"><b>روتين الأحد:</b> بتبعتلي صور الإحصائيات (Insights) لآخر ٧ أيام، وأنا بحللها، وبقلك شو اشتغل وشو لا، وبكتبلك محتوى الأسبوع الجاي كامل.</p>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>المصادر</h2>
+<ul class="src">
+<li><a href="https://napoleoncat.com/stats/instagram-users-in-jordan/">NapoleonCat: مستخدمو إنستقرام بالأردن</a> و<a href="https://napoleoncat.com/stats/instagram-users-in-state-of-palestine/">بفلسطين</a></li>
+<li><a href="https://datareportal.com/reports/digital-2026-jordan">DataReportal: Digital 2026 Jordan</a></li>
+<li><a href="https://jo.opensooq.com/ar/search/282117332">السوق المفتوح: إعلانات مصممين بالأردن</a> و<a href="https://khamsat.com/services/تصاميم-بوستات">خمسات: تصاميم بوستات</a></li>
+<li><a href="https://clutch.co/jo/agencies/social-media-marketing/amman">Clutch: وكالات السوشيال ميديا بعمّان</a></li>
+<li><a href="https://buffer.com/resources/instagram-algorithms/">Buffer: كيف بتشتغل خوارزمية إنستقرام</a> و<a href="https://blog.hootsuite.com/instagram-algorithm/">Hootsuite</a></li>
+<li><a href="https://www.dataslayer.ai/blog/instagram-algorithm-2025-complete-guide-for-marketers">Dataslayer: إشارات الترتيب اللي أكدها Mosseri</a> و<a href="https://creatorflow.so/blog/instagram-organic-reach-strategies-2026/">CreatorFlow</a></li>
+</ul>
+<p class="note">أرقام الأسعار من إعلانات منشورة ومدوّنات، مش مسح رسمي. الأسعار المقترحة اجتهاد بنعدّله حسب ردة فعل الزبائن.</p>
+</div></section>
+</main>
+
+<script>
+{
+const reels=[
+["مطبوعات","كرت شخصي بـ٧ دنانير ضد كرت جاهز للطباعة. شوف الفرق."],
+["مطبوعات","ليش المطبعة رجعتلك الملف؟ ٣ أسباب."],
+["مطبوعات","منيو مطعم من ورقة مكتوبة بخط الإيد لهيك."],
+["سوشيال","صفحتك بتبين رخيصة؟ صلّحنا ٣ أشياء بس."],
+["سوشيال","كيف بنختار ألوان صفحة محل حلويات."],
+["سوشيال","بوست واحد، ٣ نسخ. أي وحدة بتختار؟"],
+["عروض","شريحة واحدة بتخسرك العلامة. خلينا نصلحها."],
+["عروض","عرض تخرجك بـ٥ قواعد بس."],
+["عروض","قبل وبعد: بحث جامعي بـ٤٠ صفحة."],
+["ورا الكواليس","يوم بحياة مصمم بيشتغل أونلاين."],
+["ورا الكواليس","من رسالة واتساب لملف بالمطبعة: الطلب كامل."],
+["ورا الكواليس","ليش اسمنا حبر؟ وشو قصة القطرة تحت الباء."]];
+const col={"مطبوعات":"#3346FF","سوشيال":"#FF4F2B","عروض":"#12131A","ورا الكواليس":"#DEDAD2"};
+document.getElementById('reelList').innerHTML=reels.map(([t,h],i)=>`<div class="card"><p class="note" style="margin-bottom:6px"><span class="dot" style="background:${col[t]}"></span>${t}</p><h3>«${h}»</h3></div>`).join('');
+const scripts=[
+["لمحل أو مطعم","مرحبا 👋 أنا [اسمك] من حبر للتصميم.\nشفت صفحتكم وعجبني [شي محدد بالمحل]. عملتلكم فكرة سريعة لبوست بشكل أنظف، إذا حابين بعتلكم ياها ببلاش تشوفوها.\nوإذا بتحتاجوا منيو أو كروت، منسلمها جاهزة للمطبعة مباشرة."],
+["لمطبعة","مرحبا، أنا [اسمك] من حبر للتصميم.\nأكيد بيجيكم زبائن بدهم يطبعوا وما عندهم تصميم. بقترح نتعاون: بتبعتولي ياهم، ومنسلمكم الملف جاهز للطباعة (CMYK وهوامش قص)، وإلكم ١٠٪ من كل طلب.\nبمرق عليكم هالأسبوع إذا مناسب؟"],
+["لمجموعة طلاب","مساء الخير 🎓 عندكم عرض تقديمي أو مشروع تخرج؟\nانتو جيبوا المحتوى، واحنا منخليه يجنن: بريزنتيشن لحد ١٥ شريحة وبوستر بـ٢٥ دينار، وتسليم بموعده.\nللطلب: [رابط الواتساب]"],
+["متابعة لما ما حدا يرد","مرحبا مرة تانية 🙂 بس حبيت أتأكد إنه وصلتكم رسالتي.\nالعرض لسا قائم: خصم ٢٠٪ لأول ١٠ زبائن. إذا مش وقته هلأ، ولا يهمكم."]];
+const box=document.getElementById('scripts');
+box.innerHTML=scripts.map(([t,s],i)=>`<div><h3>${t}</h3><p class="script" id="s${i}"></p><button class="copy" type="button" data-i="${i}">نسخ الرسالة</button></div>`).join('');
+scripts.forEach(([,s],i)=>{document.getElementById('s'+i).textContent=s});
+box.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(scripts[b.dataset.i][1]);b.textContent='انسخت ✓'}catch(err){b.textContent='انسخها يدويًا'}setTimeout(()=>{b.textContent='نسخ الرسالة'},1800)});
+}
+</script>
+</body>
+</html>
