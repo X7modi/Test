@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+#world{position:absolute;inset:0;overflow:hidden}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.plate{width:1080px;height:1920px;background:url(plate.png)}
+/* illustrated build */
+#build{width:760px;height:828px;position:relative}
+#build .clip{position:absolute;inset:0;border-radius:9999px 9999px 16px 16px;overflow:hidden}
+#build .ly{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.neon{font-family:Ruqaa;font-size:80px;color:#fff6dc;white-space:nowrap;
+ text-shadow:0 0 6px #ffe7a8,0 0 18px #ffc65c,0 0 38px #ff9f2e,0 0 70px rgba(255,150,40,.6)}
+</style></head><body>
+<div id="world"></div>
+<script>
+// ---------- Faris ease: cubic-bezier(out,0,1-in,1) ----------
+function aeEase(o,i,p){if(p<=0)return 0;if(p>=1)return 1;const x1=o,x2=1-i;
+ let lo=0,hi=1,t=p;for(let k=0;k<40;k++){t=(lo+hi)/2;const x=3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t;if(x<p)lo=t;else hi=t;}
+ return 3*(1-t)*t*t+t*t*t;}
+const G={startStrong:[0.0001,1],mid:[0.747,0.793],mid2:[0.727,0.822],endStrong:[1,0.0001],startMed:[0.32,1]};
+// ---------- camera nulls (one axis each, overlapping) ----------
+const ZOOM=1866.7, SW=1080;
+const NULLS=[
+ {ax:'z',d:160, s:0,  dur:46, g:G.startStrong},
+ {ax:'x',d:SW,  s:38, dur:52, g:G.mid},
+ {ax:'z',d:60, s:150,dur:62, g:G.mid2},
+ {ax:'x',d:SW,  s:203,dur:52, g:G.mid},
+ {ax:'z',d:40, s:250,dur:80, g:G.endStrong},
+];
+const BASE={x:0,y:0,z:-ZOOM-160};
+function camAt(f){const c={...BASE};for(const n of NULLS){const p=Math.min(1,Math.max(0,(f-n.s)/n.dur));c[n.ax]+=n.d*aeEase(n.g[0],n.g[1],p);}return c;}
+// ---------- layers ----------
+const W=document.getElementById('world');const layers=[];
+// scene centers in world
+const SC=[{x:0,y:0},{x:SW,y:0},{x:2*SW,y:0}];
+function add(html,scene,px,py,w,h,anim,z=0){const d=document.createElement('div');d.className='L';if(html.includes('class="logo"')){d.style.mixBlendMode='plus-lighter';html=html.replace('class="logo"','class="logo" style="mix-blend-mode:normal"');}d.innerHTML=html;d.style.width=w+'px';d.style.height=h+'px';W.appendChild(d);
+ const s=SC[scene];layers.push({el:d,wx:s.x+px-540,wy:s.y+py-960,wz:z,w,h,anim});return d;}
+// pop: Faris element motion — rises dy, Z-rotation back to rot0->0, scale .7->1, sharp start (strong)
+const pop=(s,dy=140,r=0,dur=34,sc=0.72)=>({s,dy,r,dur,sc});
+// plates
+for(let i=0;i<3;i++)add('<div class="plate"></div>',i,540,960,1080,1920,null,0);
+// helpers
+const T=(cls,txt,st='')=>`<div class="${cls}" style="${st}">${txt}</div>`;
+// ===== Scene A : hook =====
+add(T('kicker','من ورا الكواليس 🎬'),0,540,132,800,50,pop(0,90,0,30));
+add('<div class="logo"></div>',0,540,315,430,290,pop(2,120,-8,38));
+add(T('t1','شوفوا الزينة'),0,540,585,1000,170,pop(5,160,6,38));
+add(T('t2','وهي بتتركب ✨'),0,540,745,900,110,pop(8,150,-5,38));
+// teaser arches row (three small ones) in scene A
+const small=[['khetbe','خطوبة',275],['birthday','عيد ميلاد',540],['aqiqa','عقيقة',805]];
+small.forEach(([img,lab,x],k)=>{
+ add(`<div class="arch" style="width:240px;height:${Math.round(240*2353/2160)}px"><img src="img/${img}.png"></div>`,0,x,1110,240,262,pop(11+k*3,200,(k-1)*-12,40));
+ add(`<div class="pill" style="font-size:30px;height:52px;line-height:54px;padding:0 24px">${lab}</div>`,0,x,1242,240,52,pop(16+k*3,120,0,30));
+});
+add('<div class="divider"></div>',0,540,1440,400,2,pop(21,60,0,30));
+add(T('cta','تابعي معنا… خطوة بخطوة 👈'),0,540,1500,900,60,pop(23,90,0,30));
+// ===== Scene B : illustrated build =====
+add(T('kicker','كتب كتاب · التحضير'),1,540,132,800,50,pop(62,90,0,30));
+add(T('t1','خطوة بخطوة'),1,540,300,1000,170,pop(66,160,5,38));
+const AW=760,AH=828;
+const buildHTML=`<div id="build">
+ <div class="clip">
+  <div class="ly" id="wall" style="width:760px;height:828px">
+   <svg width="760" height="828"><defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecdd"/><stop offset=".78" stop-color="#eadbc6"/><stop offset=".78" stop-color="#e2d4c3"/><stop offset="1" stop-color="#d9cab8"/></linearGradient>
+    <radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient></defs>
+    <rect width="760" height="828" fill="url(#gw)"/>
+    <rect x="0" y="118" width="760" height="10" fill="#efe2cf"/><rect x="0" y="128" width="760" height="3" fill="#d8c8b2"/>
+    <ellipse cx="380" cy="95" rx="150" ry="60" fill="url(#spot)"/><circle cx="380" cy="80" r="9" fill="#fffdf6"/>
+    <g fill="none" stroke="#fbf5ea" stroke-width="5"><rect x="60" y="190" width="640" height="420" rx="3"/></g>
+    <g fill="none" stroke="#d5c4ad" stroke-width="2"><rect x="64" y="194" width="640" height="420" rx="3"/></g>
+   </svg></div>
+  <div class="ly" id="curtL" style="width:760px;height:828px"><svg width="760" height="828"><defs>
+    <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#efe8e0" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+    <pattern id="folds" width="38" height="10" patternUnits="userSpaceOnUse"><rect width="38" height="10" fill="#fffdf9" fill-opacity=".72"/><rect x="0" width="9" height="10" fill="#e6ddd2" fill-opacity=".55"/><rect x="22" width="5" height="10" fill="#ffffff" fill-opacity=".9"/></pattern></defs>
+    <rect x="70" y="205" width="620" height="575" fill="url(#folds)"/>
+   </svg></div>
+  <div class="ly" id="swag" style="width:760px;height:828px"><svg width="760" height="828">
+    <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ebe3"/><stop offset="1" stop-color="#ddd3c7"/></linearGradient></defs>
+    <path d="M40 190 Q380 400 720 190 L720 236 Q380 470 40 236 Z" fill="url(#gs)" opacity=".97"/>
+    <path d="M40 190 Q380 400 720 190" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
+    <path d="M70 232 Q380 430 690 232" fill="none" stroke="#d9cfc2" stroke-width="3" opacity=".7"/>
+    <path d="M40 190 L110 190 Q90 500 60 790 L30 790 Z" fill="url(#gs)" opacity=".95"/>
+    <path d="M720 190 L650 190 Q670 500 700 790 L730 790 Z" fill="url(#gs)" opacity=".95"/>
+   </svg></div>
+  <div class="ly" id="lampL" style="width:240px;height:620px"></div>
+  <div class="ly" id="lampR" style="width:240px;height:620px"></div>
+  <div class="ly" id="neon" style="width:600px;height:110px;display:flex;align-items:center;justify-content:center"><div class="neon">بسم خالق الحب</div></div>
+  <div class="ly" id="flowers" style="width:460px;height:200px"></div>
+ </div>
+ <svg class="ly" id="archline" width="760" height="828" style="overflow:visible"><path id="ap" d="M3 825 L3 380 A377 377 0 0 1 757 380 L757 825 Z" fill="none" stroke="#e2bb62" stroke-width="4"/></svg>
+</div>`;
+add(buildHTML,1,540,1040,AW,AH,null);
+add('<div class="pill">كتب كتاب</div>',1,540,1454,300,62,pop(196,110,0,32));
+// ===== Scene C : result + CTA =====
+add(T('kicker','وهيك صارت 🤍'),2,540,132,800,50,pop(222,90,0,30));
+add('<div class="logo"></div>',2,540,315,430,290,pop(224,120,-8,38));
+add(T('t1','ليلة العمر'),2,540,560,1000,170,pop(227,160,6,38));
+add(`<div class="arch" style="width:560px;height:${Math.round(560*2353/2160)}px"><img src="img/katb.png"></div>`,2,540,1070,560,610,pop(230,230,-10,46,0.8));
+add('<div class="pill">كتب كتاب</div>',2,540,1376,300,62,pop(236,110,0,32));
+add('<div class="divider"></div>',2,540,1560,400,2,pop(239,60,0,30));
+add(T('cta','شو مناسبتك؟ ابعتيلنا 👇'),2,540,1615,900,60,pop(241,90,0,30));
+// sparkles for depth (closer to camera)
+for(let i=0;i<26;i++){const sc=i%3;const x=60+((i*397)%960),y=120+((i*731)%1700);
+ add('<div style="width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff3c9,rgba(255,220,140,0) 70%)"></div>',sc,x,y,10,10,null,-260-((i*53)%300));}
+
+// ---- build pieces (lamps & flowers) ----
+function lampSVG(flip){
+ const strands=[];for(let row=0;row<3;row++){const rx=[46,38,28][row],n=[15,12,9][row],y0=[20,34,48][row];
+  for(let k=0;k<n;k++){const a=Math.PI*(k/(n-1));const x=170-rx*Math.cos(a);const depth=Math.sin(a);const l=[70,92,112][row]+((k*29)%14);
+   strands.push(`<line x1="${x}" y1="${150+y0}" x2="${x}" y2="${150+y0+l}" stroke="rgba(255,255,255,${0.55+0.45*depth})" stroke-width="${1.6+depth}"/>`+
+   `<path d="M${x} ${150+y0+l-2} l-3.2 6 l3.2 7 l3.2 -7z" fill="rgba(255,252,240,${0.7+0.3*depth})"/>`);}}
+ return `<svg width="240" height="620" style="transform:scaleX(${flip?-1:1});overflow:visible">
+ <defs><radialGradient id="lg${flip}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd58a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold${flip}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5dc96"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs>
+ <path d="M40 612 L40 110 Q40 22 112 22 Q170 22 170 92 L170 150" fill="none" stroke="#141213" stroke-width="8" stroke-linecap="round"/>
+ <path d="M42 612 L42 110 Q42 26 112 26" fill="none" stroke="#4a4446" stroke-width="2" opacity=".7"/>
+ <path d="M18 616 Q40 600 62 616 Z" fill="#141213"/>
+ <circle cx="170" cy="245" r="120" fill="url(#lg${flip})" class="glow"/>
+ <line x1="170" y1="150" x2="170" y2="166" stroke="#c9a24f" stroke-width="2.5"/>
+ <ellipse cx="170" cy="170" rx="50" ry="8" fill="url(#gold${flip})"/>
+ <ellipse cx="170" cy="168" rx="50" ry="5" fill="none" stroke="#fff0c2" stroke-width="1.2" opacity=".8"/>
+ ${strands.join('')}
+ <ellipse cx="170" cy="215" rx="14" ry="20" fill="#fff4d2" class="glow"/>
+ </svg>`;}
+document.getElementById('lampL').innerHTML=lampSVG(0);document.getElementById('lampR').innerHTML=lampSVG(1);
+// flowers: roses + leaves as individual pop items
+const FL=document.getElementById('flowers');const flowerItems=[];
+const leaves=[[-200,30,-25],[-165,-5,-50],[-120,55,-10],[200,30,25],[165,-5,50],[120,55,10],[-60,70,-70],[60,70,70],[0,-55,0],[-230,52,-15],[230,52,15]];
+const roses=[[0,10,40],[-48,-8,32],[48,-8,32],[-90,18,28],[90,18,28],[-26,40,28],[26,40,28],[-130,30,22],[130,30,22],[0,-28,26],[-62,48,22],[62,48,22],[-170,38,18],[170,38,18]];
+leaves.forEach(([x,y,r])=>flowerItems.push({x,y,r,kind:'leaf'}));
+roses.forEach(([x,y,s])=>flowerItems.push({x,y,s,kind:'rose'}));
+for(let q=0;q<16;q++){flowerItems.push({x:-200+((q*97)%400),y:-40+((q*53)%110),s:5+(q%3)*2,kind:'rose'});}
+flowerItems.forEach((it,k)=>{const d=document.createElement('div');d.style.position='absolute';
+ if(it.kind==='leaf'){d.innerHTML=`<svg width="90" height="44"><defs><linearGradient id="lf${k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${k%2?'#7d9a5c':'#6b8a4e'}"/><stop offset="1" stop-color="${k%2?'#4c6a3a':'#3f5c30'}"/></linearGradient></defs><path d="M2 22 Q40 -4 88 22 Q40 48 2 22Z" fill="url(#lf${k})"/><path d="M6 22 Q45 19 84 22" stroke="#a9c08a" stroke-width="1.6" fill="none" opacity=".8"/></svg>`;d.style.width='90px';d.style.height='44px';}
+ else{const s=it.s*2;const pet=[];
+  for(let ring=0;ring<3;ring++){const n=[7,6,5][ring],R=[30,20,11][ring],rr=[22,17,11][ring];
+   for(let q=0;q<n;q++){const a=(q/n)*Math.PI*2+ring*0.5+k;const x=Math.cos(a)*R*0.55,y=Math.sin(a)*R*0.55;
+    pet.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rr}" ry="${(rr*0.78).toFixed(1)}" transform="rotate(${(a*57.3).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#rg${k})" stroke="#d8cfc3" stroke-width="1.2"/>`);}}
+  d.innerHTML=`<svg width="${s}" height="${s}" viewBox="-50 -50 100 100"><defs><radialGradient id="rg${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f6f2eb"/><stop offset="1" stop-color="#ddd4c8"/></radialGradient></defs><circle r="44" fill="#e9e2d8"/>${pet.join('')}<path d="M-3 -2 a5 5 0 1 1 6 4" fill="none" stroke="#cfc4b6" stroke-width="2.2" stroke-linecap="round"/>`;d.style.width=s+'px';d.style.height=s+'px';}
+ FL.appendChild(d);it.el=d;it.start=128+k*2.2;});
+// build piece schedule (frames)
+const B={wall:{s:70,dy:0,sc:1.08,dur:30,op:1},curtL:{s:80,dy:-260,r:0,dur:40},swag:{s:94,dy:-220,r:-4,dur:40},
+ lampL:{s:108,dy:260,r:-14,dur:40},lampR:{s:112,dy:260,r:14,dur:40}};
+const PL={wall:[0,0],curtL:[0,0],swag:[0,0],lampL:[30,215],lampR:[490,215],neon:[80,520],flowers:[150,95]};
+const ap=document.getElementById('ap');const apLen=ap.getTotalLength();ap.style.strokeDasharray=apLen;
+function popVal(f,a){const p=Math.min(1,Math.max(0,(f-a.s)/a.dur));const e=aeEase(0.0001,1,p);return {vis:f>=a.s,e};}
+window.renderFrame=function(f){
+ const cam=camAt(f);
+ for(const L of layers){let wx=L.wx,wy=L.wy,rot=0,sc=1,vis=true;
+  if(L.anim){const {vis:v,e}=popVal(f,L.anim);vis=v;wy+=L.anim.dy*(1-e);rot=L.anim.r*(1-e);sc=L.anim.sc+(1-L.anim.sc)*e;}
+  const s=ZOOM/(L.wz-cam.z);const sx=540+(wx-cam.x)*s,sy=960+(wy-cam.y)*s;
+  L.el.style.visibility=vis?'visible':'hidden';
+  L.el.style.transform=`translate(${sx-L.w/2}px,${sy-L.h/2}px) scale(${s*sc}) rotate(${rot}deg)`;}
+ // arch line trim path 0->100% (sharp start strong, 30f)
+ const tp=aeEase(0.0001,1,Math.min(1,Math.max(0,(f-60)/30)));ap.style.strokeDashoffset=apLen*(1-tp);ap.style.visibility=f>=60?'visible':'hidden';
+ for(const k in B){const a=B[k],el=document.getElementById(k);const {vis,e}=popVal(f,a);
+  el.style.visibility=vis?'visible':'hidden';const [x,y]=PL[k];const sc=(a.sc||1)+(1-(a.sc||1))*e;
+  el.style.transform=`translate(${x}px,${y+(a.dy||0)*(1-e)}px) rotate(${(a.r||0)*(1-e)}deg) scale(${sc})`;}
+ // chandelier glow on
+ document.querySelectorAll('.glow').forEach(g=>g.style.opacity=Math.min(1,Math.max(0,(f-150)/10)));
+ // flowers
+ const fl=document.getElementById('flowers');fl.style.transform=`translate(${PL.flowers[0]}px,${PL.flowers[1]}px)`;
+ for(const it of flowerItems){const {vis,e}=popVal(f,{s:it.start,dur:26});it.el.style.visibility=vis?'visible':'hidden';
+  const w=parseFloat(it.el.style.width),h=parseFloat(it.el.style.height);
+  const dy=70*(1-e),r=(it.kind==='leaf'?it.r:0)+(it.kind==='leaf'?-25:30)*(1-e),sc=0.4+0.6*e;
+  it.el.style.left=(230+it.x-w/2)+'px';it.el.style.top=(100+it.y-h/2+dy)+'px';it.el.style.transform=`rotate(${r}deg) scale(${sc})`;}
+ // neon flicker on
+ const ne=document.getElementById('neon');ne.style.transform=`translate(${PL.neon[0]}px,${PL.neon[1]}px)`;
+ const fl2=[0,0,1,0,0,1,1,0,1,1,1];const ni=Math.floor(f-176);ne.style.opacity=f<176?0:(ni<fl2.length?fl2[ni]:1);
+};
+window.renderFrame(0);
+</script></body></html>
