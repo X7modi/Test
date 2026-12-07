@@ -1,17 +1,15 @@
-<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
 <style>
+body{background:#3E0714;direction:rtl;font-family:Alexandria}
 #world{position:absolute;inset:0;overflow:hidden}
-.L{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
-.plate{width:1080px;height:1920px;background:url(plate.png)}
-/* illustrated build */
-#build{width:760px;height:828px;position:relative}
-#build .clip{position:absolute;inset:0;border-radius:9999px 9999px 16px 16px;overflow:hidden}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%;display:flex;align-items:center;justify-content:center}
+#build .clip{position:absolute;inset:0;overflow:hidden}
 #build .ly{position:absolute;left:0;top:0;transform-origin:50% 50%}
-.neon{font-family:Ruqaa;font-size:80px;color:#fff6dc;white-space:nowrap;
- text-shadow:0 0 6px #ffe7a8,0 0 18px #ffc65c,0 0 38px #ff9f2e,0 0 70px rgba(255,150,40,.6)}
-</style></head><body>
-<div id="world"></div>
-<script>
+.neon{font-family:Alexandria;font-weight:500;font-size:66px;color:#fffaf0;white-space:nowrap;
+ text-shadow:0 0 6px #ffe7a8,0 0 18px #ffc65c,0 0 38px #ff9f2e,0 0 70px rgba(255,150,40,.8),0 0 110px rgba(255,140,30,.5)}
+.chip{width:190px;padding:16px 0;text-align:center}
+.btn{display:inline-block}
+</style></head><body><div id="world"></div><script>
 // ---------- Faris ease: cubic-bezier(out,0,1-in,1) ----------
 function aeEase(o,i,p){if(p<=0)return 0;if(p>=1)return 1;const x1=o,x2=1-i;
  let lo=0,hi=1,t=p;for(let k=0;k<40;k++){t=(lo+hi)/2;const x=3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t;if(x<p)lo=t;else hi=t;}
@@ -36,73 +34,42 @@ function add(html,scene,px,py,w,h,anim,z=0){const d=document.createElement('div'
  const s=SC[scene];layers.push({el:d,wx:s.x+px-540,wy:s.y+py-960,wz:z,w,h,anim});return d;}
 // pop: Faris element motion — rises dy, Z-rotation back to rot0->0, scale .7->1, sharp start (strong)
 const pop=(s,dy=140,r=0,dur=34,sc=0.72)=>({s,dy,r,dur,sc});
-// plates
-for(let i=0;i<3;i++)add('<div class="plate"></div>',i,540,960,1080,1920,null,0);
-// helpers
-const T=(cls,txt,st='')=>`<div class="${cls}" style="${st}">${txt}</div>`;
-// ===== Scene A : hook =====
-add(T('kicker','من ورا الكواليس 🎬'),0,540,132,800,50,pop(0,90,0,30));
-add('<div class="logo"></div>',0,540,315,430,290,pop(2,120,-8,38));
-add(T('t1','شوفوا الزينة'),0,540,585,1000,170,pop(5,160,6,38));
-add(T('t2','وهي بتتركب ✨'),0,540,745,900,110,pop(8,150,-5,38));
-// teaser arches row (three small ones) in scene A
-const small=[['khetbe','خطوبة',275],['birthday','عيد ميلاد',540],['aqiqa','عقيقة',805]];
-small.forEach(([img,lab,x],k)=>{
- add(`<div class="arch" style="width:240px;height:${Math.round(240*2353/2160)}px"><img src="img/${img}.png"></div>`,0,x,1110,240,262,pop(11+k*3,200,(k-1)*-12,40));
- add(`<div class="pill" style="font-size:30px;height:52px;line-height:54px;padding:0 24px">${lab}</div>`,0,x,1242,240,52,pop(16+k*3,120,0,30));
-});
-add('<div class="divider"></div>',0,540,1440,400,2,pop(21,60,0,30));
-add(T('cta','تابعي معنا… خطوة بخطوة 👈'),0,540,1500,900,60,pop(23,90,0,30));
-// ===== Scene B : illustrated build =====
-add(T('kicker','كتب كتاب · التحضير'),1,540,132,800,50,pop(62,90,0,30));
-add(T('t1','خطوة بخطوة'),1,540,300,1000,170,pop(66,160,5,38));
-const AW=760,AH=828;
-const buildHTML=`<div id="build">
- <div class="clip">
-  <div class="ly" id="wall" style="width:760px;height:828px">
-   <svg width="760" height="828"><defs>
-    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecdd"/><stop offset=".78" stop-color="#eadbc6"/><stop offset=".78" stop-color="#e2d4c3"/><stop offset="1" stop-color="#d9cab8"/></linearGradient>
-    <radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e6" stop-opacity=".95"/><stop offset="1" stop-color="#fff8e6" stop-opacity="0"/></radialGradient></defs>
-    <rect width="760" height="828" fill="url(#gw)"/>
-    <rect x="0" y="118" width="760" height="10" fill="#efe2cf"/><rect x="0" y="128" width="760" height="3" fill="#d8c8b2"/>
-    <ellipse cx="380" cy="95" rx="150" ry="60" fill="url(#spot)"/><circle cx="380" cy="80" r="9" fill="#fffdf6"/>
-    <g fill="none" stroke="#fbf5ea" stroke-width="5"><rect x="60" y="190" width="640" height="420" rx="3"/></g>
-    <g fill="none" stroke="#d5c4ad" stroke-width="2"><rect x="64" y="194" width="640" height="420" rx="3"/></g>
-   </svg></div>
-  <div class="ly" id="curtL" style="width:760px;height:828px"><svg width="760" height="828"><defs>
-    <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#efe8e0" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
-    <pattern id="folds" width="38" height="10" patternUnits="userSpaceOnUse"><rect width="38" height="10" fill="#fffdf9" fill-opacity=".72"/><rect x="0" width="9" height="10" fill="#e6ddd2" fill-opacity=".55"/><rect x="22" width="5" height="10" fill="#ffffff" fill-opacity=".9"/></pattern></defs>
-    <rect x="70" y="205" width="620" height="575" fill="url(#folds)"/>
-   </svg></div>
-  <div class="ly" id="swag" style="width:760px;height:828px"><svg width="760" height="828">
-    <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ebe3"/><stop offset="1" stop-color="#ddd3c7"/></linearGradient></defs>
-    <path d="M40 190 Q380 400 720 190 L720 236 Q380 470 40 236 Z" fill="url(#gs)" opacity=".97"/>
-    <path d="M40 190 Q380 400 720 190" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
-    <path d="M70 232 Q380 430 690 232" fill="none" stroke="#d9cfc2" stroke-width="3" opacity=".7"/>
-    <path d="M40 190 L110 190 Q90 500 60 790 L30 790 Z" fill="url(#gs)" opacity=".95"/>
-    <path d="M720 190 L650 190 Q670 500 700 790 L730 790 Z" fill="url(#gs)" opacity=".95"/>
-   </svg></div>
-  <div class="ly" id="lampL" style="width:240px;height:620px"></div>
-  <div class="ly" id="lampR" style="width:240px;height:620px"></div>
-  <div class="ly" id="neon" style="width:600px;height:110px;display:flex;align-items:center;justify-content:center"><div class="neon">بسم خالق الحب</div></div>
-  <div class="ly" id="flowers" style="width:460px;height:200px"></div>
- </div>
- <svg class="ly" id="archline" width="760" height="828" style="overflow:visible"><path id="ap" d="M3 825 L3 380 A377 377 0 0 1 757 380 L757 825 Z" fill="none" stroke="#e2bb62" stroke-width="4"/></svg>
-</div>`;
-add(buildHTML,1,540,1040,AW,AH,null);
-add('<div class="pill">كتب كتاب</div>',1,540,1454,300,62,pop(196,110,0,32));
-// ===== Scene C : result + CTA =====
-add(T('kicker','وهيك صارت 🤍'),2,540,132,800,50,pop(222,90,0,30));
-add('<div class="logo"></div>',2,540,315,430,290,pop(224,120,-8,38));
-add(T('t1','ليلة العمر'),2,540,560,1000,170,pop(227,160,6,38));
-add(`<div class="arch" style="width:560px;height:${Math.round(560*2353/2160)}px"><img src="img/katb.png"></div>`,2,540,1070,560,610,pop(230,230,-10,46,0.8));
-add('<div class="pill">كتب كتاب</div>',2,540,1376,300,62,pop(236,110,0,32));
-add('<div class="divider"></div>',2,540,1560,400,2,pop(239,60,0,30));
-add(T('cta','شو مناسبتك؟ ابعتيلنا 👇'),2,540,1615,900,60,pop(241,90,0,30));
-// sparkles for depth (closer to camera)
-for(let i=0;i<26;i++){const sc=i%3;const x=60+((i*397)%960),y=120+((i*731)%1700);
- add('<div style="width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff3c9,rgba(255,220,140,0) 70%)"></div>',sc,x,y,10,10,null,-260-((i*53)%300));}
+const BUILD_INNER="\n  <div class=\"ly\" id=\"wall\" style=\"width:760px;height:828px\">\n   <svg width=\"760\" height=\"828\"><defs>\n    <linearGradient id=\"gw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6ecdd\"/><stop offset=\".78\" stop-color=\"#eadbc6\"/><stop offset=\".78\" stop-color=\"#e2d4c3\"/><stop offset=\"1\" stop-color=\"#d9cab8\"/></linearGradient>\n    <radialGradient id=\"spot\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#fff8e6\" stop-opacity=\".95\"/><stop offset=\"1\" stop-color=\"#fff8e6\" stop-opacity=\"0\"/></radialGradient></defs>\n    <rect width=\"760\" height=\"828\" fill=\"url(#gw)\"/>\n    <rect x=\"0\" y=\"118\" width=\"760\" height=\"10\" fill=\"#efe2cf\"/><rect x=\"0\" y=\"128\" width=\"760\" height=\"3\" fill=\"#d8c8b2\"/>\n    <ellipse cx=\"380\" cy=\"95\" rx=\"150\" ry=\"60\" fill=\"url(#spot)\"/><circle cx=\"380\" cy=\"80\" r=\"9\" fill=\"#fffdf6\"/>\n    <g fill=\"none\" stroke=\"#fbf5ea\" stroke-width=\"5\"><rect x=\"60\" y=\"190\" width=\"640\" height=\"420\" rx=\"3\"/></g>\n    <g fill=\"none\" stroke=\"#d5c4ad\" stroke-width=\"2\"><rect x=\"64\" y=\"194\" width=\"640\" height=\"420\" rx=\"3\"/></g>\n   </svg></div>\n  <div class=\"ly\" id=\"curtL\" style=\"width:760px;height:828px\"><svg width=\"760\" height=\"828\"><defs>\n    <linearGradient id=\"gc\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".95\"/><stop offset=\".5\" stop-color=\"#efe8e0\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\".95\"/></linearGradient>\n    <pattern id=\"folds\" width=\"38\" height=\"10\" patternUnits=\"userSpaceOnUse\"><rect width=\"38\" height=\"10\" fill=\"#fffdf9\" fill-opacity=\".72\"/><rect x=\"0\" width=\"9\" height=\"10\" fill=\"#e6ddd2\" fill-opacity=\".55\"/><rect x=\"22\" width=\"5\" height=\"10\" fill=\"#ffffff\" fill-opacity=\".9\"/></pattern></defs>\n    <rect x=\"70\" y=\"205\" width=\"620\" height=\"575\" fill=\"url(#folds)\"/>\n   </svg></div>\n  <div class=\"ly\" id=\"swag\" style=\"width:760px;height:828px\"><svg width=\"760\" height=\"828\">\n    <defs><linearGradient id=\"gs\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".6\" stop-color=\"#f1ebe3\"/><stop offset=\"1\" stop-color=\"#ddd3c7\"/></linearGradient></defs>\n    <path d=\"M40 190 Q380 400 720 190 L720 236 Q380 470 40 236 Z\" fill=\"url(#gs)\" opacity=\".97\"/>\n    <path d=\"M40 190 Q380 400 720 190\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" opacity=\".9\"/>\n    <path d=\"M70 232 Q380 430 690 232\" fill=\"none\" stroke=\"#d9cfc2\" stroke-width=\"3\" opacity=\".7\"/>\n    <path d=\"M40 190 L110 190 Q90 500 60 790 L30 790 Z\" fill=\"url(#gs)\" opacity=\".95\"/>\n    <path d=\"M720 190 L650 190 Q670 500 700 790 L730 790 Z\" fill=\"url(#gs)\" opacity=\".95\"/>\n   </svg></div>\n  <div class=\"ly\" id=\"lampL\" style=\"width:240px;height:620px\"></div>\n  <div class=\"ly\" id=\"lampR\" style=\"width:240px;height:620px\"></div>\n  <div class=\"ly\" id=\"neon\" style=\"width:600px;height:110px;display:flex;align-items:center;justify-content:center\"><div class=\"neon\">\u0628\u0633\u0645 \u062e\u0627\u0644\u0642 \u0627\u0644\u062d\u0628</div></div>\n  <div class=\"ly\" id=\"flowers\" style=\"width:460px;height:200px\"></div>\n";
 
+const PLATES=['plateA.png','plateB.png','plateA.png'];
+for(let i=0;i<3;i++)add(`<img src="${PLATES[i]}" style="width:1080px;height:1920px;display:block">`,i,540,960,1080,1920,null,0);
+const STAR='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 0 L14 8 L22 11 L14 14 L11 22 L8 14 L0 11 L8 8 Z" fill="#E0B65C"/></svg>';
+const DIV=`<div class="div"><i></i>${STAR}<i></i></div>`;
+const T=(cls,txt,st='')=>`<div class="${cls}" style="${st}">${txt}</div>`;
+const LOGO=(s)=>`<img src="img/logo.png" style="width:${s}px;height:${s}px;object-fit:contain;display:block">`;
+// ===== Scene A : hook =====
+add(LOGO(420),0,540,400,420,420,pop(0,120,-8,38));
+add(T('lead','من ورا الكواليس'),0,540,700,900,60,pop(4,90,0,30));
+add(T('h1 g','الزينة<br>وهي بتتركب','font-size:132px'),0,540,900,1000,330,pop(7,170,5,40));
+add(DIV,0,540,1130,420,22,pop(12,60,0,30));
+const chipsA=['ستارة','إضاءة','ورد','نيون'];
+chipsA.forEach((c,k)=>add(T('chip',c),0,[855,645,435,225][k],1260,200,74,pop(15+k*3,140,0,32)));
+add(T('sub','تابعوا خطوة بخطوة ←','font-size:42px'),0,540,1460,900,60,pop(26,90,0,30));
+// ===== Scene B : build =====
+add(T('lead','عقد قران'),1,540,215,800,60,pop(60,90,0,30));
+add(T('h1 g','خطوة بخطوة','font-size:104px'),1,540,330,1000,130,pop(63,150,5,38));
+const AW=796,AH=864;
+const buildHTML=`<div style="width:796px;height:864px;position:relative">
+ <div id="build" style="position:absolute;left:17px;top:17px;width:762px;height:830px;transform-origin:0 0">
+ <div class="clip" style="border-radius:381px 381px 28px 28px">`+BUILD_INNER+`</div></div>
+ <svg class="ly" width="796" height="864" style="position:absolute;left:0;top:0;overflow:visible"><path id="ap" d="M1.5 862.5 L1.5 398 A396.5 396.5 0 0 1 794.5 398 L794.5 862.5 Z" fill="none" stroke="#CFA24C" stroke-width="3"/></svg></div>`;
+add(buildHTML,1,540,1000,AW,AH,null);
+const stepNames=['ستارة','إضاءة','ورد','نيون'];const stepAt=[80,108,128,176];
+const stepEls=stepNames.map((c,k)=>add(`<div class="chip stepc" style="text-align:center">${c}</div>`,1,[855,645,435,225][k],1530,200,74,pop(66+k*2,120,0,30)));
+// ===== Scene C : result + CTA =====
+add(T('lead','وهيك صارت 🤍'),2,540,215,800,60,pop(222,90,0,30));
+add(T('h1 g','ليلة العمر','font-size:112px'),2,540,335,1000,140,pop(225,160,6,38));
+add(`<div class="archf" style="width:640px;height:860px;border-radius:320px 320px 40px 40px"><img src="img/katb.jpg" style="object-position:45% 35%;border-radius:306px 306px 28px 28px"></div>`,2,540,880,640,860,pop(228,230,-8,46,0.82));
+add(DIV,2,540,1375,420,22,pop(234,60,0,30));
+add(T('btn','راسلونا ع الخاص'),2,540,1500,600,124,pop(237,140,0,34));
+add(T('sub','@areej.events1','direction:ltr;font-size:40px'),2,540,1625,600,50,pop(240,90,0,30));
+for(let i=0;i<24;i++){const sc=i%3;const x=90+((i*397)%900),y=150+((i*731)%1650);
+ add('<div style="width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff3c9,rgba(255,220,140,0) 70%)"></div>',sc,x,y,10,10,null,-260-((i*53)%300));}
 // ---- build pieces (lamps & flowers) ----
 function lampSVG(flip){
  const strands=[];for(let row=0;row<3;row++){const rx=[46,38,28][row],n=[15,12,9][row],y0=[20,34,48][row];
@@ -153,6 +120,7 @@ window.renderFrame=function(f){
   L.el.style.transform=`translate(${sx-L.w/2}px,${sy-L.h/2}px) scale(${s*sc}) rotate(${rot}deg)`;}
  // arch line trim path 0->100% (sharp start strong, 30f)
  const tp=aeEase(0.0001,1,Math.min(1,Math.max(0,(f-60)/30)));ap.style.strokeDashoffset=apLen*(1-tp);ap.style.visibility=f>=60?'visible':'hidden';
+ stepEls.forEach((el,k)=>{const on=f>=stepAt[k];const c=el.firstChild;c.style.background=on?'linear-gradient(180deg,#F3D58A,#B8852F)':'transparent';c.style.color=on?'#5A0B1F':'#FFF5E8';c.style.fontWeight=on?'800':'400';});
  for(const k in B){const a=B[k],el=document.getElementById(k);const {vis,e}=popVal(f,a);
   el.style.visibility=vis?'visible':'hidden';const [x,y]=PL[k];const sc=(a.sc||1)+(1-(a.sc||1))*e;
   el.style.transform=`translate(${x}px,${y+(a.dy||0)*(1-e)}px) rotate(${(a.r||0)*(1-e)}deg) scale(${sc})`;}
